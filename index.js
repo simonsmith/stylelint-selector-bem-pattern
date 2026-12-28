@@ -1,4 +1,3 @@
-import Result from 'postcss/lib/result';
 import stylelint from 'stylelint';
 import bemLinter from 'postcss-bem-linter';
 
@@ -56,7 +55,7 @@ export default stylelint.createPlugin(ruleName, (options) => {
     });
     if (!validOptions) return;
 
-    const bemLinterResult = new Result();
+    const bemLinterResult = new result.stylelint.postcss.Result();
     bemLinter(options).Once(root, { result: bemLinterResult });
     const bemLinterWarnings = bemLinterResult.warnings();
 
